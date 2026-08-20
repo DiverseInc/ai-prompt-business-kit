@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Diverse Industries Inc. | AI Prompt Business Kit</title>
+  <!-- Google Font & Font Awesome 6 -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f0f4f8;
+      font-family: 'Inter', sans-serif;
+      color: #0a1c2f;
+      line-height: 1.4;
+      padding: 2rem 1.5rem;
+    }
+
+    .infographic-container {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    /* header hero */
+    .hero {
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+    .hero h1 {
+      font-size: 2.4rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #1a2a3f, #0f2b3d, #1b4f6e);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+    .hero p {
+      font-size: 1.1rem;
+      color: #2c475e;
+      max-width: 700px;
+      margin: 0 auto;
+      font-weight: 500;
+    }
+    .badge-steps {
+      display: inline-block;
+      background: #eef2ff;
+      padding: 0.25rem 1rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #1e6f9f;
+      margin-bottom: 1rem;
+    }
+    .lang-switch {
+      position: fixed;
+      top: 1rem;
+      right: 1.5rem;
+      background: white;
+      border-radius: 40px;
+      padding: 0.4rem 0.9rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      z-index: 100;
+      font-weight: 600;
+      display: flex;
+      gap: 0.5rem;
+      border: 1px solid #dce5ef;
+    }
+    .lang-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      padding: 0.2rem 0.6rem;
+      border-radius: 30px;
+      transition: 0.2s;
+      font-family: 'Inter', sans-serif;
+    }
+    .lang-btn.active {
+      background: #1e6f9f;
+      color: white;
+    }
+    /* section styling */
+    .section {
+      background: white;
+      border-radius: 2rem;
+      padding: 1.5rem 1.8rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.05), 0 2px 5px rgba(0, 0, 0, 0.02);
+      transition: transform 0.2s ease, box-shadow 0.2s;
+    }
+    .section:hover {
+      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.12);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 1.8rem;
+      border-left: 5px solid;
+      padding-left: 1rem;
+    }
+    .section-header i {
+      font-size: 2rem;
+    }
+    .section-header h2 {
+      font-size: 1.7rem;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      margin: 0;
+    }
+
+    /* cards grid */
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 1.5rem;
+      padding: 1.2rem 1.2rem 1.5rem;
+      transition: all 0.2s;
+      border: 1px solid #e9edf2;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.02);
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: #cbdde9;
+      background: #fefefe;
+    }
+    .card-icon {
+      font-size: 2rem;
+      margin-bottom: 0.8rem;
+      color: #2c7da0;
+    }
+    .card h3 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 0.65rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .price-tag {
+      font-weight: 800;
+      background: #eef2fa;
+      display: inline-block;
+      padding: 0.2rem 0.7rem;
+      border-radius: 30px;
+      font-size: 0.75rem;
+      color: #1f6390;
+      margin-top: 0.5rem;
+    }
+    .desc-list {
+      list-style: none;
+      margin-top: 0.6rem;
+    }
+    .desc-list li {
+      font-size: 0.9rem;
+      margin-bottom: 0.45rem;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .desc-list li i {
+      font-size: 0.75rem;
+      color: #2c9b6e;
+      width: 18px;
+      margin-top: 0.2rem;
+    }
+    .inline-code {
+      background: #eef2f5;
+      font-family: monospace;
+      padding: 0.2rem 0.4rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+    }
+
+    /* timeline */
+    .timeline-plan {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .timeline-item {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      align-items: flex-start;
+      background: #fafcff;
+      padding: 1rem 1.2rem;
+      border-radius: 1.2rem;
+      border-left: 5px solid;
+    }
+    .day-badge {
+      font-weight: 800;
+      background: #eef2ff;
+      padding: 0.3rem 0.9rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      min-width: 100px;
+      text-align: center;
+    }
+    .timeline-text {
+      flex: 1;
+      font-weight: 500;
+    }
+    .example-highlight {
+      background: linear-gradient(120deg, #fef7e0, #fff6e8);
+      border-radius: 1.5rem;
+      padding: 1.3rem 1.8rem;
+      border: 1px solid #ffe6b3;
+    }
+
+    hr {
+      margin: 0.4rem 0;
+      border-color: #eef2f8;
+    }
+
+    /* PROMPT GENERATOR + APP STYLES */
+    .prompt-generator {
+      background: #ffffff;
+      border-radius: 1.8rem;
+      padding: 1.5rem;
+      border: 1px solid #e2edf2;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+    }
+    .generator-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .generator-header i {
+      font-size: 2rem;
+      color: #7c3aed;
+    }
+    .generator-header h3 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .prompt-selector {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 1.5rem;
+      align-items: center;
+    }
+    .pill-btn {
+      background: #f1f5f9;
+      border: none;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: 'Inter', sans-serif;
+      color: #1e293b;
+    }
+    .pill-btn i {
+      margin-right: 6px;
+    }
+    .pill-btn:hover {
+      background: #e2e8f0;
+      transform: translateY(-1px);
+    }
+    .pill-btn.active {
+      background: #3b82f6;
+      color: white;
+      box-shadow: 0 2px 8px rgba(59,130,246,0.3);
+    }
+    .custom-input-area {
+      margin: 1rem 0 1.2rem;
+    }
+    .custom-input-area label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+    }
+    .custom-input {
+      width: 100%;
+      padding: 0.9rem 1rem;
+      border-radius: 1.2rem;
+      border: 1px solid #cbd5e1;
+      font-family: 'Inter', monospace;
+      font-size: 0.9rem;
+      resize: vertical;
+      background: #fefefe;
+    }
+    .custom-input:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59,130,246,0.2);
+    }
+    .generate-btn {
+      background: #0f172a;
+      color: white;
+      border: none;
+      padding: 0.8rem 1.8rem;
+      border-radius: 3rem;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 1.2rem;
+    }
+    .generate-btn:hover {
+      background: #1e293b;
+      transform: scale(0.98);
+    }
+    .output-box {
+      background: #f8fafc;
+      border-radius: 1.5rem;
+      padding: 1.2rem;
+      border: 1px solid #e2edf2;
+      position: relative;
+    }
+    .output-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.8rem;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .copy-btn, .save-prompt-btn, .export-btn, .clear-history-btn {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      padding: 0.4rem 1rem;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .copy-btn:hover, .save-prompt-btn:hover {
+      background: #eef2ff;
+      border-color: #3b82f6;
+    }
+    .generated-text {
+      font-family: 'Inter', monospace;
+      white-space: pre-wrap;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: #0f172a;
+      max-height: 250px;
+      overflow-y: auto;
+      padding-right: 6px;
+    }
+    .prompt-library {
+      margin-top: 1.8rem;
+      border-top: 2px dashed #e2edf2;
+      padding-top: 1.5rem;
+    }
+    .library-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+    .saved-list {
+      max-height: 280px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+    .saved-item {
+      background: #fefce8;
+      border-left: 4px solid #8b5cf6;
+      padding: 0.8rem;
+      border-radius: 1rem;
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .saved-preview {
+      flex: 1;
+      font-weight: 500;
+      cursor: pointer;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .saved-actions button {
+      background: none;
+      border: none;
+      margin: 0 4px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: 0.1s;
+    }
+    .empty-library {
+      color: #6c86a3;
+      text-align: center;
+      padding: 1rem;
+      font-style: italic;
+    }
+    .deploy-note {
+      background: #e6f7f0;
+      border-radius: 1rem;
+      padding: 0.7rem 1rem;
+      margin-top: 1rem;
+      text-align: center;
+      font-size: 0.8rem;
+    }
+
+    @media (max-width: 700px) {
+      body { padding: 1rem; }
+      .section { padding: 1.2rem; }
+      .section-header h2 { font-size: 1.4rem; }
+      .hero h1 { font-size: 1.8rem; }
+      .lang-switch { top: 0.7rem; right: 0.8rem; }
+    }
+    .border-deploy { border-left-color: #3b82f6; }
+    .border-money { border-left-color: #10b981; }
+    .border-market { border-left-color: #f59e0b; }
+    .border-white { border-left-color: #8b5cf6; }
+    .border-scale { border-left-color: #ec489a; }
+    .border-action { border-left-color: #06b6d4; }
+    .footnote {
+      text-align: center;
+      margin-top: 1rem;
+      font-size: 0.75rem;
+      color: #5a6e7c;
+    }
+  </style>
+</head>
+<body>
+<div class="infographic-container">
+  <!-- language switcher -->
+  <div class="lang-switch">
+    <button class="lang-btn" data-lang="en">🇺🇸 EN</button>
+    <button class="lang-btn" data-lang="es">🇪🇸 ES</button>
+  </div>
+
+  <!-- hero -->
+  <div class="hero">
+    <span class="badge-steps" data-i18n="badge"><i class="fas fa-chalkboard-user"></i> Diverse Industries Inc. · deployable app</span>
+    <h1><span data-i18n="hero_title">✨ HTML Tool → Profitable Business ✨<br>Deploy, Monetize, Scale & Automate Revenue</span></h1>
+    <p data-i18n="hero_sub">Turn any interactive HTML tool into a high‑value product: deployment, monetization models, zero‑cost marketing, white‑label, and service‑based scaling.</p>
+  </div>
+
+  <!-- 1. DEPLOYMENT PLATFORMS -->
+  <div class="section">
+    <div class="section-header border-deploy"><i class="fas fa-rocket" style="color:#3b82f6"></i><h2 data-i18n="sec1_title">🚀 1. Deployment Platforms – Go live in minutes</h2></div>
+    <div class="grid-cards">
+      <div class="card"><div class="card-icon"><i class="fab fa-netlify"></i></div><h3>Netlify</h3><div class="desc-list"><li><i class="fas fa-check-circle"></i><span data-i18n="net1">Drag & drop deploy</span></li><li><i class="fas fa-globe"></i><span data-i18n="net2">Custom domain (1‑click)</span></li><li><i class="fas fa-lock"></i><span data-i18n="net3">Free SSL (auto-renew)</span></li></div><div class="price-tag"><span data-i18n="net_tag">Free tier + powerful</span></div></div>
+      <div class="card"><div class="card-icon"><i class="fab fa-vercel"></i></div><h3>Vercel</h3><div class="desc-list"><li><i class="fas fa-code"></i><span data-i18n="ver1">Great for frontend frameworks</span></li><li><i class="fas fa-lock"></i><span data-i18n="ver2">Automatic HTTPS & edge</span></li></div><div class="price-tag"><span data-i18n="ver_tag">Ideal for Jamstack</span></div></div>
+      <div class="card"><div class="card-icon"><i class="fab fa-github"></i></div><h3>GitHub Pages</h3><div class="desc-list"><li><i class="fas fa-repository"></i><span data-i18n="gh1">Free with repo</span></li><li><i class="fas fa-flask"></i><span data-i18n="gh2">Perfect for demos</span></li></div><div class="price-tag"><span data-i18n="gh_tag">100% free</span></div></div>
+      <div class="card"><div class="card-icon"><i class="fas fa-cloud-sun"></i></div><h3>Cloudflare Pages</h3><div class="desc-list"><li><i class="fas fa-globe-americas"></i><span data-i18n="cf1">Global CDN, unlimited requests</span></li><li><i class="fas fa-shield-alt"></i><span data-i18n="cf2">DDoS protection</span></li></div><div class="price-tag"><span data-i18n="cf_tag">Edge functions</span></div></div>
+    </div>
+    <div style="margin-top: 12px; font-size:0.85rem; background:#eef6fc; padding:0.6rem 1rem; border-radius: 60px; text-align:center;"><i class="fas fa-lightbulb"></i> <span data-i18n="pro_tip"><strong>Pro tip:</strong> Start with Netlify drag & drop → custom domain + free SSL.</span></div>
+  </div>
+
+  <!-- 2. MONETIZATION MODELS -->
+  <div class="section">
+    <div class="section-header border-money"><i class="fas fa-coins" style="color:#10b981"></i><h2 data-i18n="sec2_title">💰 2. Monetization Models – 6 revenue streams</h2></div>
+    <div class="grid-cards">
+      <div class="card"><h3><i class="fas fa-file-invoice-dollar"></i> <span data-i18n="mon1">Direct sale</span></h3><p><span data-i18n="mon1_desc">Sell HTML file on Gumroad.</span> <span class="price-tag">$29–$97</span></p></div>
+      <div class="card"><h3><i class="fas fa-repeat"></i> <span data-i18n="mon2">Subscription SaaS</span></h3><p><span data-i18n="mon2_desc">Paywall (MemberStack/Stripe).</span> <span class="price-tag">$9–$19/mo</span></p></div>
+      <div class="card"><h3><i class="fas fa-laptop-code"></i> <span data-i18n="mon3">Embed on client sites</span></h3><p><span data-i18n="mon3_desc">One‑time setup</span> <span class="price-tag">$200–$500</span></p></div>
+      <div class="card"><h3><i class="fas fa-tools"></i> <span data-i18n="mon4">Customization services</span></h3><p><span data-i18n="mon4_desc">Adapt to workflows.</span> <span class="price-tag">$500–$2000</span></p></div>
+      <div class="card"><h3><i class="fas fa-envelope-open-text"></i> <span data-i18n="mon5">Lead generation</span></h3><p><span data-i18n="mon5_desc">Free tool + email capture → sell courses.</span></p></div>
+      <div class="card"><h3><i class="fas fa-handshake"></i> <span data-i18n="mon6">Affiliate commissions</span></h3><p><span data-i18n="mon6_desc">“Powered by” links →</span> <span class="price-tag">15–50% recurring</span></p></div>
+    </div>
+  </div>
+
+  <!-- 3. MARKETING (NO-COST) -->
+  <div class="section">
+    <div class="section-header border-market"><i class="fas fa-bullhorn" style="color:#f59e0b"></i><h2 data-i18n="sec3_title">📢 3. Marketing – zero budget, high impact</h2></div>
+    <div class="grid-cards">
+      <div class="card"><i class="fab fa-linkedin" style="font-size:1.8rem;"></i><h3><span data-i18n="mkt1">LinkedIn outreach</span></h3><p><span data-i18n="mkt1_desc">Message HR / sales ops → 7‑day free trial.</span></p></div>
+      <div class="card"><i class="fab fa-product-hunt"></i><h3><span data-i18n="mkt2">Product Hunt launch</span></h3><p><span data-i18n="mkt2_desc">“No‑code AI prompt builder” launch.</span></p></div>
+      <div class="card"><i class="fab fa-youtube"></i><h3><span data-i18n="mkt3">YouTube tutorial</span></h3><p><span data-i18n="mkt3_desc">“Save 5 hours/week with this tool”.</span></p></div>
+      <div class="card"><i class="fab fa-facebook"></i><i class="fab fa-linkedin"></i><h3><span data-i18n="mkt4">FB/LI groups</span></h3><p><span data-i18n="mkt4_desc">Join automation groups, share tool.</span></p></div>
+    </div>
+  </div>
+
+  <!-- 4. WHITE-LABEL & EMBED -->
+  <div class="section">
+    <div class="section-header border-white"><i class="fas fa-box-open" style="color:#8b5cf6"></i><h2 data-i18n="sec4_title">📦 4. White‑label & Embed – turnkey B2B</h2></div>
+    <div class="grid-cards">
+      <div class="card"><i class="fas fa-copyright"></i><h3><span data-i18n="wl1">White‑label version</span></h3><p><span data-i18n="wl1_desc">Remove branding, client logo → corporate license.</span></p><div class="price-tag"><span data-i18n="wl1_price">Premium pricing</span></div></div>
+      <div class="card"><i class="fas fa-code"></i><h3><span data-i18n="wl2">iframe embed</span></h3><p><span class="inline-code">&lt;iframe src="tool.com"&gt;</span> → <span data-i18n="wl2_desc">monthly subscription.</span></p><div class="price-tag">$49‑199/mo</div></div>
+      <div class="card"><i class="fab fa-wordpress"></i><i class="fab fa-webflow"></i><h3><span data-i18n="wl3">WordPress/Webflow plugin</span></h3><p><span data-i18n="wl3_desc">Copy‑paste block →</span> <span class="price-tag">$49 one‑time</span></p></div>
+    </div>
+  </div>
+
+  <!-- 5. SCALE TO SERVICE BUSINESS -->
+  <div class="section">
+    <div class="section-header border-scale"><i class="fas fa-chart-line" style="color:#ec489a"></i><h2 data-i18n="sec5_title">🚀 5. Scale to a Service Business – high‑ticket</h2></div>
+    <div class="grid-cards">
+      <div class="card"><i class="fas fa-magic"></i><h3><span data-i18n="svc1">Custom prompt engineering</span></h3><div class="price-tag">$500–$1500</div></div>
+      <div class="card"><i class="fas fa-chart-pie"></i><h3><span data-i18n="svc2">AI workflow audit</span></h3><div class="price-tag">$2000–$5000</div></div>
+      <div class="card"><i class="fas fa-chalkboard-user"></i><h3><span data-i18n="svc3">Training workshop</span></h3><div class="price-tag">$1500–$3000/day</div></div>
+      <div class="card"><i class="fas fa-database"></i><h3><span data-i18n="svc4">Prompt library subscription</span></h3><div class="price-tag">$199/month/company</div></div>
+    </div>
+  </div>
+
+  <!-- REAL-WORLD EXAMPLE -->
+  <div class="section example-highlight">
+    <div class="section-header" style="border-left-color:#e67e22;"><i class="fas fa-building" style="color:#e67e22;"></i><h2 data-i18n="example_title">✨ Real‑world example: Sales agency transformation</h2></div>
+    <p><span data-i18n="example_text"><strong>A sales agency buys your tool → hires you to customize dropdowns, create 50 prompts, train 10 reps.</strong></span> <span style="background:#f0e6d2; padding:0.2rem 1rem; border-radius:40px; font-weight:800;" data-i18n="example_price">$5,000 one‑time + $500/month retainer</span></p>
+  </div>
+
+  <!-- 6. ACTION PLAN -->
+  <div class="section">
+    <div class="section-header border-action"><i class="fas fa-calendar-week" style="color:#06b6d4"></i><h2 data-i18n="sec6_title">📅 6. Action Plan – Zero to Launch in 4 weeks</h2></div>
+    <div class="timeline-plan">
+      <div class="timeline-item" style="border-left-color:#3b82f6;"><div class="day-badge" data-i18n="day1">Day 1–2</div><div class="timeline-text" data-i18n="plan1">Deploy HTML tool to Netlify + custom domain + free SSL.</div></div>
+      <div class="timeline-item" style="border-left-color:#f59e0b;"><div class="day-badge" data-i18n="day2">Day 3–4</div><div class="timeline-text" data-i18n="plan2">One‑page sales site (Carrd/Framer) with demo video.</div></div>
+      <div class="timeline-item" style="border-left-color:#10b981;"><div class="day-badge" data-i18n="day3">Day 5–7</div><div class="timeline-text" data-i18n="plan3">Outreach to 20 HR/training companies → 7‑day free trial.</div></div>
+      <div class="timeline-item" style="border-left-color:#8b5cf6;"><div class="day-badge" data-i18n="day4">Week 2</div><div class="timeline-text" data-i18n="plan4">Product Hunt launch + LinkedIn with 30% discount.</div></div>
+      <div class="timeline-item" style="border-left-color:#ec489a;"><div class="day-badge" data-i18n="day5">Week 3–4</div><div class="timeline-text" data-i18n="plan5">White‑label package + list on Gumroad for $197.</div></div>
+    </div>
+  </div>
+
+  <!-- AI PROMPT GENERATOR (APP WITH LIBRARY) -->
+  <div class="section prompt-generator">
+    <div class="generator-header">
+      <i class="fas fa-magic"></i>
+      <h3 data-i18n="prompt_title">📋 AI Prompt Studio — generate + save prompts (app library)</h3>
+    </div>
+    <p data-i18n="prompt_sub">Generate ready-to-use prompts for outreach, product launch, white‑label pitch, and deployment. Saved prompts stay in your browser (localStorage).</p>
+    
+    <div class="prompt-selector">
+      <button class="pill-btn" data-prompt-type="linkedin"><i class="fab fa-linkedin"></i> <span data-i18n="btn_linkedin">LinkedIn outreach</span></button>
+      <button class="pill-btn" data-prompt-type="producthunt"><i class="fab fa-product-hunt"></i> <span data-i18n="btn_ph">Product Hunt</span></button>
+      <button class="pill-btn" data-prompt-type="whitelabel"><i class="fas fa-copy"></i> <span data-i18n="btn_wl">White‑label pitch</span></button>
+      <button class="pill-btn" data-prompt-type="youtube"><i class="fab fa-youtube"></i> <span data-i18n="btn_yt">YouTube script</span></button>
+      <button class="pill-btn" data-prompt-type="customize"><i class="fas fa-wrench"></i> <span data-i18n="btn_custom">Customization email</span></button>
+      <button class="pill-btn" data-prompt-type="deploy"><i class="fas fa-rocket"></i> <span data-i18n="btn_deploy">Deploy guide prompt</span></button>
+    </div>
+
+    <div class="custom-input-area">
+      <label data-i18n="custom_label"><i class="fas fa-edit"></i> Or write a custom request (optional):</label>
+      <input type="text" id="customGoalInput" class="custom-input" data-i18n-placeholder="custom_placeholder" placeholder="e.g., Write a cold DM for a marketing agency selling my HTML ROI calculator">
+    </div>
+
+    <button id="generatePromptBtn" class="generate-btn"><i class="fas fa-bolt"></i> <span data-i18n="generate_btn">Generate prompt</span></button>
+
+    <div class="output-box">
+      <div class="output-header">
+        <span><i class="fas fa-clipboard-list"></i> <strong data-i18n="output_label">Generated prompt</strong> <span data-i18n="copy_hint">(copy & paste into ChatGPT)</span></span>
+        <div>
+          <button id="copyPromptBtn" class="copy-btn"><i class="fas fa-copy"></i> <span data-i18n="copy_btn">Copy</span></button>
+          <button id="savePromptBtn" class="save-prompt-btn"><i class="fas fa-save"></i> <span data-i18n="save_btn">Save to library</span></button>
+        </div>
+      </div>
+      <div id="generatedPromptText" class="generated-text">
+        Click a template or describe your request → get an expert prompt.
+      </div>
+    </div>
+
+    <div class="prompt-library">
+      <div class="library-header">
+        <h4><i class="fas fa-database"></i> <span data-i18n="library_title">📚 Your saved prompts library</span></h4>
+        <div>
+          <button id="exportPromptsBtn" class="export-btn" style="margin-right:6px;"><i class="fas fa-download"></i> <span data-i18n="export_btn">Export JSON</span></button>
+          <button id="clearHistoryBtn" class="clear-history-btn"><i class="fas fa-trash-alt"></i> <span data-i18n="clear_btn">Clear all</span></button>
+        </div>
+      </div>
+      <div id="savedPromptsList" class="saved-list">
+        <div class="empty-library" data-i18n="empty_lib">✨ No saved prompts yet. Generate and click "Save to library".</div>
+      </div>
+    </div>
+    <div class="deploy-note">
+      <i class="fas fa-globe"></i> <span data-i18n="deploy_note"><strong>🚀 Deployable app ready:</strong> Drag this entire HTML file to Netlify, or host on Vercel/GitHub Pages. All data stays in your browser (localStorage).</span>
+    </div>
+  </div>
+
+  <div class="footnote">
+    <i class="fas fa-chart-line"></i> <span data-i18n="footer">Diverse Industries Inc. — Complete blueprint + Prompt Library App. Deploy anywhere.</span>
+  </div>
+</div>
+
+<script>
+  // translations
+  const translations = {
+    en: {
+      badge: "Diverse Industries Inc. · deployable app",
+      hero_title: "✨ HTML Tool → Profitable Business ✨\nDeploy, Monetize, Scale & Automate Revenue",
+      hero_sub: "Turn any interactive HTML tool into a high‑value product: deployment, monetization models, zero‑cost marketing, white‑label, and service‑based scaling.",
+      sec1_title: "🚀 1. Deployment Platforms – Go live in minutes",
+      net1: "Drag & drop deploy", net2: "Custom domain (1‑click)", net3: "Free SSL (auto-renew)", net_tag: "Free tier + powerful",
+      ver1: "Great for frontend frameworks", ver2: "Automatic HTTPS & edge", ver_tag: "Ideal for Jamstack",
+      gh1: "Free with repo", gh2: "Perfect for demos", gh_tag: "100% free",
+      cf1: "Global CDN, unlimited requests", cf2: "DDoS protection", cf_tag: "Edge functions",
+      pro_tip: "<strong>Pro tip:</strong> Start with Netlify drag & drop → custom domain + free SSL.",
+      sec2_title: "💰 2. Monetization Models – 6 revenue streams",
+      mon1: "Direct sale", mon1_desc: "Sell HTML file on Gumroad.",
+      mon2: "Subscription SaaS", mon2_desc: "Paywall (MemberStack/Stripe).",
+      mon3: "Embed on client sites", mon3_desc: "One‑time setup",
+      mon4: "Customization services", mon4_desc: "Adapt to workflows.",
+      mon5: "Lead generation", mon5_desc: "Free tool + email capture → sell courses.",
+      mon6: "Affiliate commissions", mon6_desc: "“Powered by” links →",
+      sec3_title: "📢 3. Marketing – zero budget, high impact",
+      mkt1: "LinkedIn outreach", mkt1_desc: "Message HR / sales ops → 7‑day free trial.",
+      mkt2: "Product Hunt launch", mkt2_desc: "“No‑code AI prompt builder” launch.",
+      mkt3: "YouTube tutorial", mkt3_desc: "“Save 5 hours/week with this tool”.",
+      mkt4: "FB/LI groups", mkt4_desc: "Join automation groups, share tool.",
+      sec4_title: "📦 4. White‑label & Embed – turnkey B2B",
+      wl1: "White‑label version", wl1_desc: "Remove branding, client logo → corporate license.", wl1_price: "Premium pricing",
+      wl2: "iframe embed", wl2_desc: "monthly subscription.",
+      wl3: "WordPress/Webflow plugin", wl3_desc: "Copy‑paste block →",
+      sec5_title: "🚀 5. Scale to a Service Business – high‑ticket",
+      svc1: "Custom prompt engineering", svc2: "AI workflow audit", svc3: "Training workshop", svc4: "Prompt library subscription",
+      example_title: "✨ Real‑world example: Sales agency transformation",
+      example_text: "<strong>A sales agency buys your tool → hires you to customize dropdowns, create 50 prompts, train 10 reps.</strong>",
+      example_price: "$5,000 one‑time + $500/month retainer",
+      sec6_title: "📅 6. Action Plan – Zero to Launch in 4 weeks",
+      day1: "Day 1–2", plan1: "Deploy HTML tool to Netlify + custom domain + free SSL.",
+      day2: "Day 3–4", plan2: "One‑page sales site (Carrd/Framer) with demo video.",
+      day3: "Day 5–7", plan3: "Outreach to 20 HR/training companies → 7‑day free trial.",
+      day4: "Week 2", plan4: "Product Hunt launch + LinkedIn with 30% discount.",
+      day5: "Week 3–4", plan5: "White‑label package + list on Gumroad for $197.",
+      prompt_title: "📋 AI Prompt Studio — generate + save prompts (app library)",
+      prompt_sub: "Generate ready-to-use prompts for outreach, product launch, white‑label pitch, and deployment. Saved prompts stay in your browser (localStorage).",
+      btn_linkedin: "LinkedIn outreach", btn_ph: "Product Hunt", btn_wl: "White‑label pitch", btn_yt: "YouTube script", btn_custom: "Customization email", btn_deploy: "Deploy guide prompt",
+      custom_label: "Or write a custom request (optional):", custom_placeholder: "e.g., Write a cold DM for a marketing agency selling my HTML ROI calculator",
+      generate_btn: "Generate prompt", output_label: "Generated prompt", copy_hint: "(copy & paste into ChatGPT)", copy_btn: "Copy", save_btn: "Save to library",
+      library_title: "📚 Your saved prompts library", export_btn: "Export JSON", clear_btn: "Clear all", empty_lib: "✨ No saved prompts yet. Generate and click \"Save to library\".",
+      deploy_note: "<strong>🚀 Deployable app ready:</strong> Drag this entire HTML file to Netlify, or host on Vercel/GitHub Pages. All data stays in your browser (localStorage).",
+      footer: "Diverse Industries Inc. — Complete blueprint + Prompt Library App. Deploy anywhere."
+    },
+    es: {
+      badge: "Diverse Industries Inc. · app desplegable",
+      hero_title: "✨ Herramienta HTML → Negocio Rentable ✨\nDespliega, Monetiza, Escala y Automatiza Ingresos",
+      hero_sub: "Convierte cualquier herramienta HTML interactiva en un producto de alto valor: despliegue, modelos de monetización, marketing sin coste, etiqueta blanca y escalado basado en servicios.",
+      sec1_title: "🚀 1. Plataformas de despliegue – en marcha en minutos",
+      net1: "Arrastra y suelta", net2: "Dominio personalizado (1 clic)", net3: "SSL gratuito (renovación automática)", net_tag: "Plan gratuito + potente",
+      ver1: "Ideal para frontend frameworks", ver2: "HTTPS automático y edge", ver_tag: "Ideal para Jamstack",
+      gh1: "Gratis con repositorio", gh2: "Perfecto para demos", gh_tag: "100% gratis",
+      cf1: "CDN global, peticiones ilimitadas", cf2: "Protección DDoS", cf_tag: "Edge functions",
+      pro_tip: "<strong>Consejo:</strong> Comienza con Netlify arrastrando → dominio personalizado + SSL gratis.",
+      sec2_title: "💰 2. Modelos de monetización – 6 fuentes de ingresos",
+      mon1: "Venta directa", mon1_desc: "Vende archivo HTML en Gumroad.",
+      mon2: "SaaS por suscripción", mon2_desc: "Agrega muro de pago (MemberStack/Stripe).",
+      mon3: "Incrustar en sitios de clientes", mon3_desc: "Configuración única",
+      mon4: "Servicios de personalización", mon4_desc: "Adapta a sus flujos de trabajo.",
+      mon5: "Generación de leads", mon5_desc: "Herramienta gratis + email → vende cursos.",
+      mon6: "Comisiones de afiliado", mon6_desc: "Enlaces 'Funciona con' →",
+      sec3_title: "📢 3. Marketing – tácticas sin presupuesto",
+      mkt1: "Contactos en LinkedIn", mkt1_desc: "Mensaje a RR.HH./ventas → prueba gratis 7 días.",
+      mkt2: "Lanzamiento en Product Hunt", mkt2_desc: "Lanza como 'Creador de prompts IA sin código'.",
+      mkt3: "Tutorial en YouTube", mkt3_desc: "'Ahorra 5 horas/semana con esta herramienta'.",
+      mkt4: "Grupos FB/LinkedIn", mkt4_desc: "Únete a grupos de automatización y comparte tu herramienta.",
+      sec4_title: "📦 4. Etiqueta blanca e incrustación – B2B llave en mano",
+      wl1: "Versión etiqueta blanca", wl1_desc: "Elimina nuestro branding, añade logo de cliente → licencia corporativa.", wl1_price: "Precio premium",
+      wl2: "Incrustar iframe", wl2_desc: "suscripción mensual.",
+      wl3: "Plugin WordPress/Webflow", wl3_desc: "Bloque copiar/pegar →",
+      sec5_title: "🚀 5. Escalar a un negocio de servicios – tickets altos",
+      svc1: "Ingeniería de prompts personalizada", svc2: "Auditoría de flujo IA", svc3: "Taller de formación", svc4: "Suscripción a biblioteca de prompts",
+      example_title: "✨ Ejemplo real: agencia de ventas",
+      example_text: "<strong>Una agencia de ventas compra tu herramienta → te contrata para personalizar menús, crear 50 prompts y formar a 10 representantes.</strong>",
+      example_price: "$5,000 único + $500/mes de retención",
+      sec6_title: "📅 6. Plan de acción – De cero al lanzamiento en 4 semanas",
+      day1: "Día 1–2", plan1: "Desplegar herramienta HTML en Netlify + dominio personalizado + SSL gratis.",
+      day2: "Día 3–4", plan2: "Sitio de una página (Carrd/Framer) con video demo.",
+      day3: "Día 5–7", plan3: "Contactar a 20 empresas de RR.HH./formación → prueba gratis 7 días.",
+      day4: "Semana 2", plan4: "Lanzamiento en Product Hunt + LinkedIn con 30% de descuento.",
+      day5: "Semana 3–4", plan5: "Paquete de etiqueta blanca + listado en Gumroad por $197.",
+      prompt_title: "📋 AI Prompt Studio — genera y guarda prompts (biblioteca de la app)",
+      prompt_sub: "Genera prompts listos para usar para contactos, lanzamiento, pitch de etiqueta blanca y despliegue. Los prompts guardados permanecen en tu navegador (localStorage).",
+      btn_linkedin: "Contacto LinkedIn", btn_ph: "Product Hunt", btn_wl: "Pitch etiqueta blanca", btn_yt: "Guion YouTube", btn_custom: "Email personalización", btn_deploy: "Guía de despliegue",
+      custom_label: "O escribe una solicitud personalizada (opcional):", custom_placeholder: "Ej: Escribe un mensaje frío para una agencia de marketing vendiendo mi calculadora HTML de ROI",
+      generate_btn: "Generar prompt", output_label: "Prompt generado", copy_hint: "(copia y pega en ChatGPT)", copy_btn: "Copiar", save_btn: "Guardar en biblioteca",
+      library_title: "📚 Tu biblioteca de prompts guardados", export_btn: "Exportar JSON", clear_btn: "Borrar todo", empty_lib: "✨ Aún no hay prompts guardados. Genera y haz clic en 'Guardar en biblioteca'.",
+      deploy_note: "<strong>🚀 App desplegable lista:</strong> Arrastra este archivo HTML a Netlify, o aloja en Vercel/GitHub Pages. Todos los datos se guardan en tu navegador (localStorage).",
+      footer: "Diverse Industries Inc. — Plan completo + App de biblioteca de prompts. Despliega en cualquier lugar."
+    }
+  };
+
+  let currentLang = 'en';
+
+  function updateLanguage(lang) {
+    currentLang = lang;
+    const texts = translations[lang];
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (texts[key]) {
+        if (el.tagName === 'INPUT' && el.hasAttribute('data-i18n-placeholder')) {
+          el.placeholder = texts[key];
+        } else {
+          el.innerHTML = texts[key];
+        }
+      }
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+      const key = el.getAttribute('data-i18n-placeholder');
+      if (texts[key]) el.placeholder = texts[key];
+    });
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      if (btn.getAttribute('data-lang') === lang) btn.classList.add('active');
+      else btn.classList.remove('active');
+    });
+  }
+
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const lang = btn.getAttribute('data-lang');
+      updateLanguage(lang);
+    });
+  });
+
+  // prompt templates & app logic (unchanged but kept functional)
+  const promptTemplates = {
+    linkedin: `You are an expert in selling no-code tools. Write a personalized LinkedIn outreach message (max 300 words) for an HR or Sales Operations professional. Mention that I have built a custom HTML prompt builder / interactive tool that saves 5+ hours weekly. Offer a 7-day free trial and ask for a quick 10-min demo. Keep the tone professional, value-first, and include a clear call to action. Also mention that we handle deployment via Netlify with custom domain and free SSL.`,
+    producthunt: `Write a compelling Product Hunt launch description for a "No‑code AI Prompt Builder" — an HTML tool that lets anyone create, embed, and monetize custom prompt generators. Include key benefits: drag & drop deployment (Netlify), white-label options, embed iframe for agencies, and monetization models (direct sale, subscription). Use emojis, bullet points, and a tagline that excites early adopters. Also mention a 30% launch discount for first 50 buyers. Make it under 500 characters for the catchy headline + detailed body.`,
+    whitelabel: `Generate a professional B2B email pitch for a white-label version of my HTML prompt tool. Target agencies and SaaS companies. Explain that they can remove my branding, add their logo, embed on client sites, and pay a flat corporate license fee. Highlight key features: unlimited iframe usage, custom CSS, and dedicated support. Offer two tiers: $197 one-time (basic white-label) and $997/year (full rebranding + priority updates). Keep it persuasive and benefit-driven.`,
+    youtube: `Create a YouTube script hook (first 60 seconds) for a tutorial titled "Save 5 hours every week with this custom HTML prompt tool". The video should show how to deploy the tool for free on Netlify, monetize with Gumroad/MemberStack, and embed it into client websites. Hook: "Stop wasting time — I'll show you a tool I built in 2 days that's already making $500/month." Include a CTA to buy the template or subscribe for white-label license.`,
+    customize: `Draft an email to a past client or lead offering HTML tool customization services. Mention that we can adapt the existing prompt generator to their exact internal workflows, add industry-specific prompts, create 50+ tailored prompts, and provide training for their team. Pricing options: $500 for basic customization, $2000 for full workflow audit + 100 prompts. Emphasize that we also handle ongoing maintenance subscription. Use a consultative, ROI-focused style.`,
+    deploy: `Act as a technical coach. Write a step-by-step prompt that guides a non-developer to deploy their HTML tool to Netlify (drag & drop), connect a custom domain from Namecheap/Cloudflare, and enable free SSL. Include checking DNS settings, waiting for propagation, and testing HTTPS. Also mention setting up a form or paywall with MemberStack. Keep it friendly, encouraging, and include troubleshooting tips.`
+  };
+
+  let activeTemplate = 'linkedin';
+  let currentGeneratedText = "";
+  let savedPrompts = [];
+
+  const generateBtn = document.getElementById('generatePromptBtn');
+  const generatedDiv = document.getElementById('generatedPromptText');
+  const copyBtn = document.getElementById('copyPromptBtn');
+  const saveBtn = document.getElementById('savePromptBtn');
+  const customInput = document.getElementById('customGoalInput');
+  const savedListDiv = document.getElementById('savedPromptsList');
+  const exportBtn = document.getElementById('exportPromptsBtn');
+  const clearHistoryBtn = document.getElementById('clearHistoryBtn');
+
+  function loadSavedPrompts() {
+    const stored = localStorage.getItem('prompt_business_library');
+    if (stored) { try { savedPrompts = JSON.parse(stored); } catch(e) { savedPrompts = []; } } 
+    else { savedPrompts = []; }
+    renderSavedList();
+  }
+  function savePromptsToLocal() { localStorage.setItem('prompt_business_library', JSON.stringify(savedPrompts)); }
+  function renderSavedList() {
+    if (!savedListDiv) return;
+    if (savedPrompts.length === 0) {
+      savedListDiv.innerHTML = `<div class="empty-library" data-i18n="empty_lib">✨ No saved prompts yet. Generate and click "Save to library".</div>`;
+      if (currentLang === 'es') document.querySelector('.empty-library') && (document.querySelector('.empty-library').innerHTML = translations.es.empty_lib);
+      return;
+    }
+    savedListDiv.innerHTML = '';
+    savedPrompts.forEach((item, idx) => {
+      const preview = item.prompt.length > 90 ? item.prompt.substring(0, 90) + '…' : item.prompt;
+      const timestamp = new Date(item.date).toLocaleString();
+      const div = document.createElement('div');
+      div.className = 'saved-item';
+      div.innerHTML = `<div class="saved-preview" data-idx="${idx}" title="Click to load"><i class="fas fa-comment-dots"></i> <strong>${item.title || 'Prompt'}</strong><br><span style="font-size:0.75rem;">${preview}</span><div style="font-size:0.65rem;">${timestamp}</div></div><div class="saved-actions"><button class="load-saved" data-idx="${idx}"><i class="fas fa-paste"></i></button><button class="delete-saved" data-idx="${idx}"><i class="fas fa-trash"></i></button></div>`;
+      savedListDiv.appendChild(div);
+    });
+    document.querySelectorAll('.load-saved').forEach(btn => btn.addEventListener('click', (e) => { const idx = btn.getAttribute('data-idx'); if(idx && savedPrompts[parseInt(idx)]) { generatedDiv.innerText = savedPrompts[parseInt(idx)].prompt; currentGeneratedText = savedPrompts[parseInt(idx)].prompt; } }));
+    document.querySelectorAll('.delete-saved').forEach(btn => btn.addEventListener('click', (e) => { const idx = btn.getAttribute('data-idx'); if(idx) { savedPrompts.splice(parseInt(idx),1); savePromptsToLocal(); renderSavedList(); } }));
+    document.querySelectorAll('.saved-preview').forEach(p => p.addEventListener('click',(e)=>{const idx=p.getAttribute('data-idx'); if(idx && savedPrompts[parseInt(idx)]){ generatedDiv.innerText = savedPrompts[parseInt(idx)].prompt; currentGeneratedText = savedPrompts[parseInt(idx)].prompt; }}));
+  }
+  function generateFinalPrompt() {
+    const customGoal = customInput.value.trim();
+    if (customGoal) return `You are a world-class marketing strategist. My request: "${customGoal}". Generate a detailed, actionable prompt for AI with steps, templates, and clear structure. Make it practical and ready to use.`;
+    else return promptTemplates[activeTemplate] || promptTemplates.linkedin;
+  }
+  function updatePromptDisplay() { const final = generateFinalPrompt(); generatedDiv.innerText = final; currentGeneratedText = final; }
+  generateBtn.addEventListener('click', updatePromptDisplay);
+  copyBtn.addEventListener('click', () => { navigator.clipboard.writeText(generatedDiv.innerText).then(()=>{ copyBtn.innerHTML = '<i class="fas fa-check"></i> Copied!'; setTimeout(()=>{ copyBtn.innerHTML = '<i class="fas fa-copy"></i> Copy'; },1500); }).catch(()=>alert('Copy manually')); });
+  saveBtn.addEventListener('click', () => { if(!currentGeneratedText || generatedDiv.innerText.includes("Click a template")) { alert("Generate a prompt first."); return; } const title = customInput.value.trim() ? customInput.value.slice(0,40) : `Prompt ${savedPrompts.length+1}`; savedPrompts.unshift({ id:Date.now(), title, prompt: currentGeneratedText, date: new Date().toISOString() }); savePromptsToLocal(); renderSavedList(); alert("✅ Saved."); });
+  exportBtn.addEventListener('click',()=>{ const dataStr = JSON.stringify(savedPrompts,null,2); const blob = new Blob([dataStr],{type:"application/json"}); const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download=`prompt_library_${Date.now()}.json`; a.click(); URL.revokeObjectURL(url); });
+  clearHistoryBtn.addEventListener('click',()=>{ if(confirm("Delete all saved prompts?")){ savedPrompts=[]; savePromptsToLocal(); renderSavedList(); } });
+  const pillBtns = document.querySelectorAll('.pill-btn');
+  pillBtns.forEach(btn => { btn.addEventListener('click', function() { pillBtns.forEach(b=>b.classList.remove('active')); this.classList.add('active'); const type = this.getAttribute('data-prompt-type'); if(type && promptTemplates[type]) { activeTemplate = type; customInput.value = ''; updatePromptDisplay(); } }); });
+  document.querySelector('.pill-btn[data-prompt-type="linkedin"]').classList.add('active');
+  loadSavedPrompts();
+  generatedDiv.innerText = promptTemplates.linkedin;
+  currentGeneratedText = promptTemplates.linkedin;
+  updateLanguage('en');
+</script>
+</body>
+</html>
